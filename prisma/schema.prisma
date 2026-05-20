@@ -1,0 +1,172 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+}
+
+model About {
+  id          Int     @id @default(1)
+  title       String?
+  description String?
+}
+
+model BrandLogo {
+  id       Int     @id @default(autoincrement())
+  publicId String
+  url      String
+  name     String?
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  isActive    Boolean  @default(true)
+  price       String?
+  icon        String?
+  deliveryDay String?
+  bullets     String[] @default([])
+  platforms   String[] @default([])
+  bookId      String?
+}
+
+model Video {
+  id          Int     @id @default(autoincrement())
+  category    String?
+  title       String?
+  description String?
+  youtubeId   String
+}
+
+model ExhibitionImage {
+  id          Int     @id @default(autoincrement())
+  publicId    String
+  url         String
+  title       String?
+  description String?
+  tag         String?
+}
+
+model Settings {
+  id              Int     @id @default(1)
+  contactNumber   String?
+  address         String?
+  locationUrl     String?
+  socialFacebook  String?
+  socialInstagram String?
+  socialLinkedin  String?
+  socialTwitter   String?
+  shortAbout      String?
+  privacyPolicy   String?
+  termsConditions String?
+  // Marketing Settings
+  metaPixelId     String?
+  metaAccessToken String?
+  metaTestEventCode String? // For testing CAPI
+
+  // Poster Maker Social Configs (Secret)
+  fbPageId        String?
+  fbAccessToken   String?
+  igUserId        String?
+  igAccessToken   String?
+  liPersonId      String?
+  liAccessToken   String?
+  cloudinaryCloudName   String?
+  cloudinaryUploadPreset String?
+
+  // Telegram Bot Config
+  telegramBotToken String?
+  telegramAllowedUserId String?
+}
+
+model GeneratedPoster {
+  id        String   @id
+  imageUrl  String   @db.Text
+  caption   String   @db.Text
+  ideasJson String?  @db.Text
+  createdAt DateTime @default(now())
+}
+
+model TelegramUpdate {
+  updateId  BigInt   @id
+  createdAt DateTime @default(now())
+}
+
+model MeetingRequest {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String
+  company     String?
+  phone       String?  // We'll handle mandatory logic in the form
+  whatsapp    String?
+  address     String?  // We'll handle mandatory logic in the form
+  notes       String?
+  service     String
+  date        String
+  time        String
+  timezone    String
+  platform    String   @default("Google Meet")
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+}
+
+model WeeklySchedule {
+
+  id        Int      @id @default(autoincrement())
+
+  dayOfWeek Int      @unique // 0 (Sunday) to 6 (Saturday)
+
+  startTime String   // e.g., "09:00"
+
+  endTime   String   // e.g., "17:00"
+
+  isActive  Boolean  @default(true)
+
+}
+
+
+
+model ChatHistory {
+
+  id                Int      @id @default(autoincrement())
+
+  userId            String   // Identifier (IP or similar)
+
+  userName          String?
+
+  userEmail         String?
+
+  userPhone         String?
+
+  userGoal          String   @db.Text
+
+  analysisResult    String   @db.Text // JSON string of the structured result
+
+  files             String[] // URLs to uploaded files
+
+  isMeaningful      Boolean  @default(false)
+
+  createdAt         DateTime @default(now())
+
+}
+
+
+
+model ChatLimit {
+
+  id        Int      @id @default(autoincrement())
+
+  userId    String   @unique
+
+  lastUsed  DateTime @default(now())
+
+}

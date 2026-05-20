@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #7C5CFF;
+  --color-primary-highlight: #8F6BFF;
+  --color-primary-deep: #5B4CFF;
+  --color-bg-dark: #0A0B1A;
+  --color-bg-darker: #12142A;
+  --color-bg-darkest: #1A1B3A;
+  --color-bg-obsidian: #05060F;
+  --color-glow-pink: #FF7AD9;
+  --color-glow-violet: #B28DFF;
+  --color-glow-purple: #6E5BFF;
+  --color-glow-warm: #FFB38A;
+  --color-glow-blue: #5B8FFF;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #E6E7FF;
+  --color-text-muted: #A9ABCB;
+}
+
+:root {
+  --background: #05060F;
+  --foreground: #FFFFFF;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+/* Custom Gradients utilities */
+.bg-mesh-gradient {
+  background: linear-gradient(135deg, #F4C9A5 0%, #7C5CFF 40%, #1A1B3A 75%, #05060F 100%);
+}
+
+.text-gradient-mesh {
+  background: linear-gradient(135deg, #F4C9A5 0%, #7C5CFF 40%, #1A1B3A 75%, #05060F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-button-gradient {
+  background: linear-gradient(135deg, #7C5CFF, #B28DFF);
+}
+
+.bg-button-gradient:hover {
+  background: linear-gradient(135deg, #8F6BFF, #FF7AD9);
+}
+
+.shadow-glow-primary {
+  box-shadow: 0 10px 30px rgba(124, 92, 255, 0.45);
+}
+
+.shadow-glow-pink {
+  box-shadow: 0 10px 30px rgba(255, 122, 217, 0.45);
+}
+
+/* Scrollytelling text panel — lightweight glass for hero overlays */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  position: relative;
+}
+
+/* Advanced iOS Glassmorphism Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 20px 40px -10px rgba(0, 0, 0, 0.5), /* Depth shadow */
+    inset 0 1px 0 rgba(255, 255, 255, 0.2); /* Top edge light reflection */
+  position: relative;
+  transition: all 0.35s ease;
+  will-change: transform, box-shadow, backdrop-filter, border-color;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent 50%, rgba(255,255,255,0.02));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow 0.35s ease, background 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-color: rgba(124, 92, 255, 0.4);
+}
+
+.glass-card:hover::after {
+  box-shadow: 0 0 30px var(--color-primary);
+  background: rgba(124, 92, 255, 0.05); /* increase glass brightness */
+}
+
+/* Marquee utilities */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+/* Text Sweep Glow Animation */
+@keyframes text-sweep {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.text-sweep-glow {
+  background: linear-gradient(to right, #7C5CFF 20%, #E6E7FF 50%, #7C5CFF 80%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: text-sweep 3s linear infinite;
+}
+
+/* Curved Glowing Line Flow Animation */
+@keyframes curve-flow {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.curve-glow-line {
+  position: relative;
+  background: transparent;
+}
+
+.curve-glow-line::before {
+  content: "";
+  position: absolute;
+  inset: -4px; /* match the border-width offset */
+  border-radius: inherit;
+  padding: 4px; /* match the border-width */
+  background: linear-gradient(90deg, #1A1B3A 20%, #7C5CFF 40%, #F4C9A5 50%, #7C5CFF 60%, #1A1B3A 80%);
+  background-size: 200% auto;
+  -webkit-mask: 
+     linear-gradient(#fff 0 0) content-box, 
+     linear-gradient(#fff 0 0);
+  mask: 
+     linear-gradient(#fff 0 0) content-box, 
+     linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: curve-flow 6s linear infinite;
+  pointer-events: none;
+}
+
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar — used across booking flow, modals, and admin tabs */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 255, 0.35);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 255, 0.6);
+}
+
+html { scroll-behavior: smooth; }
